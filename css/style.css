@@ -1,0 +1,93 @@
+/* =========================
+   Mobile-first (default)
+   1 cột, gap 10px
+=========================== */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+main {
+  display: grid;
+  grid-template-columns: 1fr; /* 1 cột cho mobile */
+  gap: 10px; /* 10px giữa các ảnh */
+  padding: 10px;
+}
+
+figure {
+  background-color: #f2f2f2;
+  color: #000;
+  border: 1px solid #ccc;
+  padding: 10px;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0; /* sẽ thay đổi trên tablet */
+}
+
+figure img {
+  width: 100%;
+  height: auto;
+}
+
+figcaption {
+  margin-top: 5px;
+  text-align: center;
+}
+
+/* =========================
+   Tablet view (>=772px)
+   2 cột, hình tròn
+=========================== */
+@media (min-width: 772px) {
+  main {
+    grid-template-columns: repeat(2, 1fr); /* 2 cột */
+  }
+
+  figure {
+    border-radius: 50%; /* hình tròn */
+  }
+
+  /* Figure cuối cùng chiếm 2 cột */
+  figure:last-child {
+    grid-column: span 2;
+  }
+}
+
+/* =========================
+   Large Screen view (>=992px)
+   3 cột, xoá border-radius
+=========================== */
+@media (min-width: 992px) {
+  figure {
+    border-radius: 0; /* xoá tròn */
+  }
+
+  /* Mỗi figure thứ 3 chiếm 2 cột */
+  figure:nth-child(3n) {
+    grid-column: span 2;
+  }
+}
+
+/* =========================
+   Prefers Reduced Motion
+=========================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto; /* tắt scroll animation */
+  }
+}
+
+/* =========================
+   Dark Mode
+=========================== */
+@media (prefers-color-scheme: dark) {
+  figure {
+    background-color: #222; /* nền tối */
+    color: #ffeb3b; /* chữ vàng nhạt */
+    border: 1px solid black;
+  }
+}
